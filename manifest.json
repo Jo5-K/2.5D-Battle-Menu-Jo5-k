@@ -1,0 +1,36 @@
+{
+  "id": "battle_menu_25d_jo5k",
+  "name": "2.5D Battle Menu - Jo5-k",
+  "version": "0.1.0-beta.1",
+  "api": 3,
+  "entry": "main.lua",
+  "profile": "overhaul",
+  "category": "UI",
+  "priority": 260,
+  "games": [
+    "firered",
+    "leafgreen",
+    "ruby",
+    "sapphire",
+    "emerald"
+  ],
+  "game_version": ">=0.3.97",
+  "dependencies": [],
+  "optional_dependencies": [
+    {
+      "id": "battle_menu_2d_jo5k",
+      "version": ">=1.0.0-rc.4"
+    }
+  ],
+  "conflicts": [
+    "floating_glass_frlg"
+  ],
+  "permissions": [
+    "engine_internals"
+  ],
+  "affects_link": false,
+  "description": "Primeiro protótipo 2.5D: paralaxe, câmera lenta, menus e iluminação herdados do 2D.",
+  "author": "Jo5-k / MFA; KRS resources by Faendra",
+  "experimental": true,
+  "github": "Jo5-K/2.5D-Battle-Menu-Jo5-k"
+}
