@@ -82,7 +82,8 @@ return function(R)
     local ox,oy=area and area.x or 0,area and area.y or 0
     if area then w,h=area.w,area.h end
     local img=S.activeImage;local iw,ih=img:getDimensions();local scale=math.max(w/iw,h/ih)*1.07
-    if R.lighting then R.lighting.setFrame({x=ox+(w-iw*scale)/2,y=oy,w=iw*scale,h=h,scene=S.selected}) end
+    local artY=oy+(h-ih*scale)/2;local artH=ih*scale
+    if R.lighting then R.lighting.setFrame({x=ox+(w-iw*scale)/2,y=artY,w=iw*scale,h=artH,scene=S.selected}) end
     if R.lighting then
       R.lighting.ambientEmitter=nil
       if S.selected=='lavender'and R.option('environment_sprites',true)~=false and R.option('environment_pokemon',true)~=false then
@@ -100,8 +101,8 @@ return function(R)
       -- Clear any previous native scene outside the fitted image as well.
       g.setColor(16/255,20/255,29/255,1);g.rectangle('fill',ox,oy,w,h)
       g.setColor(1,1,1,1)
-      if R.parallax then R.parallax.drawBackdrop(img,ox+(w-iw*scale)/2,oy+(h-ih*scale)/2,scale,w)elseif R.lighting then R.lighting.sceneryBackground(g.draw,img,ox+(w-iw*scale)/2,oy,0,scale,scale)else g.draw(img,ox+(w-iw*scale)/2,oy,0,scale,scale)end
-      if R.details then R.details.draw({scene=S.selected,x=ox+(w-iw*scale)/2+(R.parallax and R.parallax.layerOffset('rear',w)or 0),y=oy,scale=scale,artWidth=iw,artHeight=ih,width=winW,height=winH,time=R.lighting and R.lighting.time or 0}) end
+      if R.parallax then R.parallax.drawBackdrop(img,ox+(w-iw*scale)/2,artY,scale,w)elseif R.lighting then R.lighting.sceneryBackground(g.draw,img,ox+(w-iw*scale)/2,oy,0,scale,scale)else g.draw(img,ox+(w-iw*scale)/2,oy,0,scale,scale)end
+      if R.details then R.details.draw({scene=S.selected,x=ox+(w-iw*scale)/2+(R.parallax and R.parallax.layerOffset('rear',w)or 0),y=artY,scale=scale,artWidth=iw,artHeight=ih,width=winW,height=winH,time=R.lighting and R.lighting.time or 0}) end
       if R.ambient then
         local time=love.timer and love.timer.getTime and love.timer.getTime()or 0
         R.ambient.draw('rear',S.selected,winW,winH,area,time)
@@ -132,7 +133,7 @@ return function(R)
             -- Shrink at narrow window edges; never detach ground from its mon.
             local shape=entry.shapes[kind];local sw=shape.r-shape.l
             width=math.max(1,math.min(width,(cx-ox)*sw/(shape.cx-shape.l),(ox+w-cx)*sw/(shape.r-shape.cx),(cy-oy)*sw/(shape.cy-shape.t),(oy+h-cy)*sw/(shape.b-shape.cy)))
-            if R.lighting then local aw,ah=arenas:getDimensions();local transform=R.lighting.spatial.arenaTransform(aw,ah,shape,cx,cy,width,ox+(w-iw*scale)/2,iw*scale,h,oy);S.arenaRects[side]=R.lighting.arenaBackground(transform,renderer.draw,arenas,kind,cx,cy,width) else S.arenaRects[side]=renderer.draw(arenas,kind,cx,cy,width) end
+            if R.lighting then local aw,ah=arenas:getDimensions();local transform=R.lighting.spatial.arenaTransform(aw,ah,shape,cx,cy,width,ox+(w-iw*scale)/2,iw*scale,artH,artY);S.arenaRects[side]=R.lighting.arenaBackground(transform,renderer.draw,arenas,kind,cx,cy,width) else S.arenaRects[side]=renderer.draw(arenas,kind,cx,cy,width) end
             end
           end
         end
