@@ -1,4 +1,4 @@
-# 2.5D Battle Menu - Jo5-k — 0.1.0-beta.1
+# 2.5D Battle Menu - Jo5-k — 0.1.0-beta.2
 
 Primeiro protótipo funcional de paralaxe e profundidade baseado no **2D Battle Menu - Jo5-k**. Requer G1R **0.3.97+ / API 3**. É independente: inclui os menus, cenários, iluminação, detalhes, sombras, suporte a sprites e controles do mod 2D.
 
@@ -12,7 +12,7 @@ O primeiro carregamento deixa a apresentação 2.5D desligada até ser escolhida
 
 ## Profundidade e câmera
 
-- Câmera horizontal com oscilação contínua suave, ciclo de **24, 32 ou 48 segundos** e três amplitudes.
+- Câmera horizontal com oscilação contínua suave, ciclo de **20, 26,7 ou 40 segundos** e três amplitudes.
 - Fundo em malha GPU de **50 vértices**, com deslocamentos diferentes ao longo da profundidade aparente. Sem processamento individual de pixels pela CPU.
 - Pokémon, suas arenas e sombras usam o mesmo deslocamento do plano. Plano aliado mais próximo; inimigo mais distante; detalhes traseiros e primeiro plano usam fatores próprios.
 - Fundo com margem de cobertura proporcional para evitar bordas vazias, preservando a proporção da imagem.

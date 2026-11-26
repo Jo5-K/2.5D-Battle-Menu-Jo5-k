@@ -29,7 +29,7 @@ return function(R)
     {key='presentation_mode',label='Modo de batalha',values={'2d','2.5d','native'},labels={'2D','2.5D','Original'}},
     {key='parallax',label='Paralaxe',default=true,values={true,false},labels={'Ligada','Desligada'}},
     {key='parallax_strength',label='Amplitude da câmera',default=3,values={1.5,3,4.5},labels={'Suave','Normal','Ampla'}},
-    {key='parallax_period',label='Ciclo da câmera',default=32,values={24,32,48},labels={'24 s','32 s','48 s'}},
+    {key='parallax_period',label='Ciclo da câmera',default=32,values={24,32,48},labels={'20 s','26.7 s','40 s'}},
     {key='battle_layout',label='Layout dos botões',values={'layers','list','commands','journal'},labels={'Cartas em camadas','Lista flutuante','Menu de comandos (Fight)','Grade Journal (2 × 2)'}},
     {key='portrait_layout',label='Layout vertical',default='framed',values={'framed','panorama'},labels={'Campo emoldurado','Campo ampliado'}},
     {key='battle_virtual_pad',label='Joystick virtual na batalha',default='auto',values={'auto',true,false},labels={'Automática','Ligada','Desligada'}},

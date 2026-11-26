@@ -1,7 +1,7 @@
 {
   "id": "battle_menu_25d_jo5k",
   "name": "2.5D Battle Menu - Jo5-k",
-  "version": "0.1.0-beta.1",
+  "version": "0.1.0-beta.2",
   "api": 3,
   "entry": "main.lua",
   "profile": "overhaul",

@@ -8,7 +8,7 @@ return function(mod)
   local function loadPart(path)
     return assert(load(assert(mod:read(path)),'@battle_menu_25d_jo5k/'..path))()
   end
-  local R={mod=mod,version='0.1.0-beta.1',engine=version,depth=0,patches={},warnings={}}
+  local R={mod=mod,version='0.1.0-beta.2',engine=version,depth=0,patches={},warnings={}}
   R.load=loadPart
   assert(mod.manifest==nil or mod.manifest.api==3,'This build requires the API 3 manifest')
   -- The bare sandbox omits package; Loader's legacy compat supplies only an
@@ -127,7 +127,7 @@ return function(mod)
   table.insert(preferenceSchema,1,{key='gen3_presentation_mode',label='BATTLE PRESENTATION / MODO DE BATALHA',type='choice',default='2.5d',choices={{'2D','2d'},{'2.5D','2.5d'},{'NATIVE','native'}}})
   table.insert(preferenceSchema,2,{key='gen3_parallax',label='PARALLAX',type='toggle',default=true})
   table.insert(preferenceSchema,3,{key='gen3_parallax_strength',label='CAMERA AMPLITUDE',type='choice',default=3,choices={{'SUBTLE',1.5},{'NORMAL',3},{'WIDE',4.5}}})
-  table.insert(preferenceSchema,4,{key='gen3_parallax_period',label='CAMERA CYCLE',type='choice',default=32,choices={{'24 SECONDS',24},{'32 SECONDS',32},{'48 SECONDS',48}}})
+  table.insert(preferenceSchema,4,{key='gen3_parallax_period',label='CAMERA CYCLE',type='choice',default=32,choices={{'20 SECONDS',24},{'26.7 SECONDS',32},{'40 SECONDS',48}}})
   mod.options:define(preferenceSchema)
   R.mode=loadPart('gen3/presentation_mode.lua')(R)
   R.on('mod.options_changed',function(e)if e and e.mod==mod.id and e.key=='gen3_presentation_mode'then R.mode.select(e.value)end end)
@@ -272,7 +272,7 @@ return function(mod)
     return (table.unpack or unpack)(out,2)
   end,250)
   if owner then owner.shutdown=unload end
-  mod.exports.gen3={version=R.version,engine=R.engine,api=3,stage='2.5D experimental beta 1',shutdown=unload,
+  mod.exports.gen3={version=R.version,engine=R.engine,api=3,stage='2.5D experimental beta 2',shutdown=unload,
     resetPresentation=function()R.battle.settingsOpen=false;R.battle.lightingSettingsOpen=false;R.battle.drawStamp=nil;R.battleTouch.shutdown();if R.parallax then R.parallax.reset()end;local pad=R.battleTouch.pad(R.game or mod.game);if pad and pad.reset then pad:reset()end end,setBattleMode=R.mode.select,battleMode=R.mode.current,registerType=R.battle.registerType,registerSceneLayer=R.details.register,removeSceneLayer=R.details.remove,diagnostics=function() return {parallax={time=R.parallax.time,offset=R.parallax.offset(1),failed=R.parallax.failed,enabled=R.parallax.enabled()},api=3,unloaded=R.unloaded==true,inherited=R.inherited,liveGame=R.game~=nil,liveOptions=R.game and R.game.mods and R.game.mods.modOptions~=nil,capabilities=R.capabilities,warnings=R.warnings,battleFallback=R.battle.failed==true,lighting={active=R.lighting.active,enabled=R.lighting.enabled(),profile=R.lighting.profile,hour=R.lighting.hour,failed=R.lighting.failed,postRays=R.postLight.enabled(),postRaysFailed=R.postLight.failed}} end}
   if mod.log and mod.log.info then
     mod.log:info('2.5D Battle Menu - Jo5-k %s initialized for %s; native sandbox require bridge active.',R.version,game)
