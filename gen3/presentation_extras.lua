@@ -56,13 +56,32 @@ return function(R)
     return unpack(r,1,r.n)
    end)
   end
+  local U=R.module('src.core.game3.battle.ui')
+  if U and not seen[U] and love and love.graphics then
+   seen[U]=true
+   local g=love.graphics
+   local ballQuads=setmetatable({},{__mode='k'})
+   R.wrap(U,'ballQuad',function(next,...)
+    local img,quad,id=next(...)
+    if img and quad then ballQuads[quad]=img end
+    return img,quad,id
+   end)
+   R.wrap(g,'draw',function(next,...)
+    local img,quad,x,y=...
+    local battle=R.battle
+    if quad and ballQuads[quad]==img and battle and battle.sceneTransform and inBattle()
+      and g.transformPoint and g.inverseTransformPoint then
+     -- Snap the rendered center after the camera transform. Keep the native
+     -- trajectory, spin, sprite frame and opening effect at their own timing.
+     local px,py=g.transformPoint(x,y)
+     x,y=g.inverseTransformPoint(math.floor(px+.5),math.floor(py+.5))
+     return next(img,quad,x,y,select(5,...))
+    end
+    return next(...)
+   end)
+  end
   local C=R.module('src.ui.game3.battle_chrome')
   if C and not seen[C]then seen[C]=true
-   R.wrap(C,'drawPartyBar',function(next,x,y,balls,ox,enemy,...)
-    local B=native()
-    if inBattle()and B._phase=='intro'then x=enemy and 152 or 8;y=8 end
-    return next(x,y,balls,ox,enemy,...)
-   end)
    R.wrap(C,'drawCleanBg',function(next,...)
     local old=X.bgDrawing;X.bgDrawing=true
     local r=pack(pcall(next,...));X.bgDrawing=old
